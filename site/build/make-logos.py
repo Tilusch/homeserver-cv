@@ -47,6 +47,7 @@ LOGOS = {
     'grafana':          ('Grafana',                   [5.04, 0, 122.96, 128],            56, None),
     'kiali':            ('Kiali',                     [9.6, 180.8, 1270.4, 1099.2],      60, None),
     'logging-operator': ('Logging operator',          [0, 0, 182.263, 157.564],          58, None),
+    'nginx':            ('nginx',                     [1.6, 0, 22.4, 24],                54, '#009639'),
 }
 
 DROP = {'viewBox', 'width', 'height', 'x', 'y', 'id', 'xmlns', 'xml:space', 'preserveAspectRatio', 'version', 'role'}

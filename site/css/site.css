@@ -54,6 +54,7 @@ html {
   scroll-padding-top: calc(var(--bar-h) + 2rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: clip;         /* nothing may make the page wider than the screen */
 }
 
 body {
@@ -66,6 +67,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
@@ -176,7 +178,7 @@ main { position: relative; z-index: 1; }
   transition: background .15s, color .15s;
 }
 .bar-nav a:hover, .bar-nav a[aria-current="true"] { background: rgba(255, 255, 255, .14); color: #fff; }
-.bar-tools { display: flex; align-items: center; gap: .5rem; }
+.bar-tools { display: flex; align-items: center; gap: .5rem; min-width: 0; }
 
 .sync-pill {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -185,6 +187,7 @@ main { position: relative; z-index: 1; }
   font-family: var(--font-mono); font-size: .75rem; font-weight: 500;
   letter-spacing: .04em; text-decoration: none; white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  min-width: 0; overflow: hidden;
 }
 .sync-dot {
   width: .6rem; height: .6rem; border-radius: 50%;
@@ -199,7 +202,7 @@ main { position: relative; z-index: 1; }
 @keyframes pulse { 50% { transform: scale(.55); opacity: .6; } }
 
 .plain-toggle, .menu-toggle {
-  height: 2.125rem; padding: 0 .8rem;
+  flex: none; height: 2.125rem; padding: 0 .8rem;
   background: transparent; border: 1px solid rgba(255, 255, 255, .28); border-radius: 2px;
   font-size: .875rem; font-weight: 500; cursor: pointer; white-space: nowrap;
   transition: background .15s;
@@ -350,7 +353,7 @@ main { position: relative; z-index: 1; }
 .synced-copy { display: flex; flex-direction: column; gap: 1.4rem; max-width: 36rem; }
 .synced h2, .contact h2 {
   font-family: var(--font-display); font-stretch: 122%; font-weight: 800;
-  font-size: clamp(2.3rem, 1.4rem + 4.2vw, 4.6rem); line-height: .95; letter-spacing: -.015em;
+  font-size: clamp(1.9rem, min(11vw, 1.4rem + 4.2vw), 4.6rem); line-height: .95; letter-spacing: -.015em;
   text-transform: uppercase;
 }
 .check {
@@ -404,7 +407,7 @@ main > .paper:first-of-type, .synced + .paper { box-shadow: 0 -30px 60px -30px r
 .paper .eyebrow { color: var(--sheet); }
 .paper h2 {
   font-family: var(--font-display); font-stretch: 122%; font-weight: 800;
-  font-size: clamp(2.1rem, 1.5rem + 3vw, 3.75rem); line-height: .98; letter-spacing: -.015em;
+  font-size: clamp(1.5rem, min(8.2vw, 1.5rem + 3vw), 3.75rem); line-height: .98; letter-spacing: -.015em;
   text-transform: uppercase;
 }
 
@@ -429,7 +432,8 @@ main > .paper:first-of-type, .synced + .paper { box-shadow: 0 -30px 60px -30px r
   background: var(--sheet); color: var(--paper); text-decoration: none;
   transition: transform .15s var(--ease), background .15s;
 }
-.live-card:hover { transform: translateY(-2px); background: var(--sheet-deep); }
+a.live-card:hover { transform: translateY(-2px); background: var(--sheet-deep); }
+.live-card-plain { background: var(--ink); }   /* a workload without a page to open */
 .live-card img { width: 3.6rem; height: auto; flex: none; padding: .25rem; border-radius: 3px; background: var(--paper); }
 .live-text { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
 .live-name { font-family: var(--font-display); font-stretch: 112%; font-weight: 750; font-size: 1.4rem; line-height: 1.15; }
@@ -672,8 +676,12 @@ html.no-webgl #world { display: none; }
 /* Short windows, such as small laptops: keep the finale clear of the top bar. */
 @media (max-height: 52rem) {
   .scroll-cue { display: none; }
-  .synced h2 { font-size: clamp(2.3rem, 7.4vh, 4.6rem); }
   .synced-copy { gap: 1rem; }
+}
+/* Only landscape windows size the finale by height. A phone is short too, and there the
+   width has to rule, or the heading grows wider than the screen. */
+@media (max-height: 52rem) and (min-aspect-ratio: 1/1) {
+  .synced h2 { font-size: clamp(2rem, min(7.4vh, 1.4rem + 4.2vw), 4.6rem); }
 }
 
 /* Short landscape windows: a tighter sheet, centred in the space below the top bar. */
@@ -692,13 +700,14 @@ html.no-webgl #world { display: none; }
 /* Narrow windows: single-column content. */
 @media (max-width: 47.9rem) {
   body { font-size: 1rem; }
+  h1, h2, h3 { overflow-wrap: break-word; }
   .brand-name { display: none; }
   .plain-toggle { padding: 0 .6rem; }
   .sheet { padding: 1.1rem 1.15rem 1.25rem; }
   .tools > div { grid-template-columns: 1fr; gap: .3rem; }
   .trio, .certs, .facts, .live-list, .repos { grid-template-columns: 1fr; }
-  .live-card { flex-wrap: wrap; }
-  .live-note { margin-left: 4.5rem; }
+  .live-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem 1rem; }
+  .live-note { grid-column: 2; justify-self: start; margin-left: 0; }
   .log::before { left: 6px; }
   .log-item { grid-template-columns: 1fr; gap: .5rem; padding-left: 2rem; position: relative; }
   .log-when { flex-direction: row; align-items: baseline; gap: .75rem; }
@@ -707,6 +716,17 @@ html.no-webgl #world { display: none; }
   .callout { font-size: .625rem; }
   html.plain .journey { padding: 1rem var(--gutter) 3rem; }
   html.plain .synced { padding: 1rem var(--gutter) 4rem; }
+}
+
+/* Phones: a tighter top bar, so the menu button stays on the screen. */
+@media (max-width: 30rem) {
+  .bar { gap: .5rem; padding: 0 .4rem 0 .65rem; }
+  .bar-tools { gap: .35rem; }
+  .sync-pill { padding: 0 .55rem; gap: .4rem; }
+  .plain-toggle, .menu-toggle { padding: 0 .55rem; }
+}
+@media (max-width: 23.5rem) {
+  #sync-state { display: none; }   /* small phones: the dot and the count say it */
 }
 
 /* Stacked layout, for phones and any portrait window: the model owns the top
