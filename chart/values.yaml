@@ -1,14 +1,11 @@
 image:
   repository: ghcr.io/tilusch/homeserver-cv
   # Set by the build workflow on every change to site/, nginx/ or the Dockerfile. Don't edit by hand.
-  tag: sha-0000000
+  tag: sha-7c81771
   pullPolicy: IfNotPresent
-
 host: tilheini.ch
 clusterIssuer: letsencrypt-prod
-
 replicas: 1
-
 resources:
   requests:
     cpu: 5m
