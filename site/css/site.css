@@ -724,6 +724,9 @@ html.no-webgl #world { display: none; }
   .bar-tools { gap: .35rem; }
   .sync-pill { padding: 0 .55rem; gap: .4rem; }
   .plain-toggle, .menu-toggle { padding: 0 .55rem; }
+  /* Buttons: the two profile links (GitHub, LinkedIn) share one row, any other button gets its own. */
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .hero-actions .btn-profile { flex: 1 1 0; }
 }
 @media (max-width: 23.5rem) {
   #sync-state { display: none; }   /* small phones: the dot and the count say it */
