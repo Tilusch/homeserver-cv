@@ -262,7 +262,7 @@
     <header class="paper-head">
       <p class="eyebrow">Not only on paper</p>
       <h2 id="cluster-h">My own cluster</h2>
-      <p class="paper-lead">At home I run a k3s server the way I run platforms at work: everything is declared in Git, and Argo CD keeps the cluster in line with it. The repositories are public.</p>
+      <p class="paper-lead">I run my own k3s server the way I run platforms at work: everything is declared in Git, and Argo CD keeps the cluster in line with it. This website is served from it, and the repositories are public.</p>
     </header>
 
     <ul class="stack" aria-label="What runs on the cluster">
@@ -273,11 +273,19 @@
       <li><img src="icons/tools/dex.svg" width="44" height="44" alt="">Dex</li>
       <li><img src="icons/tools/prometheus.svg" width="44" height="44" alt="">Prometheus</li>
       <li><img src="icons/tools/grafana.svg" width="44" height="44" alt="">Grafana</li>
+      <li><img src="icons/tools/nginx.svg" width="44" height="44" alt="">nginx</li>
     </ul>
 
     <div class="live">
       <h3 class="live-h">Live apps</h3>
       <ul class="live-list">
+        <li>
+          <a class="live-card" href="https://tilheini.ch" rel="noopener">
+            <img src="icons/tools/nginx.svg" width="56" height="56" alt="">
+            <span class="live-text"><span class="live-name">This website <span aria-hidden="true">↗</span></span><span class="live-host">tilheini.ch</span></span>
+            <span class="live-note">You are here</span>
+          </a>
+        </li>
         <li>
           <a class="live-card" href="https://argocd.tilheini.ch" rel="noopener">
             <img src="icons/tools/argo.svg" width="56" height="56" alt="">
@@ -291,6 +299,13 @@
             <span class="live-text"><span class="live-name">Grafana <span aria-hidden="true">↗</span></span><span class="live-host">grafana.tilheini.ch</span></span>
             <span class="live-note">Sign-in required</span>
           </a>
+        </li>
+        <li>
+          <div class="live-card live-card-plain">
+            <img src="icons/deploy.svg" width="56" height="54" alt="">
+            <span class="live-text"><span class="live-name">Game servers</span><span class="live-host">Project Zomboid · Vintage Story</span></span>
+            <span class="live-note">Private</span>
+          </div>
         </li>
       </ul>
     </div>
@@ -316,8 +331,18 @@
         <h3><a href="https://github.com/Tilusch/homeserver-dex" rel="noopener">homeserver-dex <span aria-hidden="true">↗</span></a></h3>
         <p>Dex as the central login. Argo CD and Grafana sign in through it with GitHub.</p>
       </li>
+      <li>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/nginx.svg" width="36" height="36" alt=""><img src="icons/tools/githubactions.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-cv" rel="noopener">homeserver-cv <span aria-hidden="true">↗</span></a></h3>
+        <p>This website. nginx in a container: GitHub Actions builds and pushes the image, and Argo CD rolls it out without downtime.</p>
+      </li>
+      <li>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/argo.svg" width="36" height="36" alt=""><img src="icons/tools/helm.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-games" rel="noopener">homeserver-games <span aria-hidden="true">↗</span></a></h3>
+        <p>Game servers for friends. An Argo CD ApplicationSet turns each folder into its own app, all from one shared Helm chart.</p>
+      </li>
     </ul>
-    <p class="methods"><span>Housekeeping</span> Wrapper Helm charts · Chart updates from Renovate · GitHub Actions renders each change</p>
+    <p class="methods"><span>Housekeeping</span> Wrapper Helm charts · Updates from Renovate · GitHub Actions renders every chart and builds this site</p>
   </div>
 </section>
 

@@ -53,7 +53,8 @@ Suggested caching: long cache for `fonts/`, `icons/` and `js/vendor/`; short or 
 - The two quotes under the Swisscom entry are complete sentences from the reference letter,
   word for word and in German. Do not translate, shorten or reword them; to change them,
   copy other whole sentences from the letter.
-- Links to the live apps and the repositories: `section#cluster` in `index.html`.
+- Links to the live apps and the repositories: `section#cluster` in `index.html`. A live
+  app without a page to open (the game servers) is a `div.live-card.live-card-plain`.
 - An area's order or name: keep `data-key` / `data-area` (1 to 8) in step with `AREAS`
   in `js/timeline.js` and the matching block in `js/world.js`. The number of areas is
   `AREAS.length`; the model lays out that many plates around the hub. The synced and contact
@@ -70,6 +71,10 @@ Suggested caching: long cache for `fonts/`, `icons/` and `js/vendor/`; short or 
 - "Plain view" (button in the top bar): no scroll journey, everything as a normal page.
   It is the default for readers who prefer reduced motion, when WebGL 2 is missing, and
   when JavaScript is off.
+- Phones: nothing may be wider than the screen, or the browser opens the page zoomed in.
+  After a change, check widths from 320 to 430 px and also short heights (600 to 800 px):
+  `document.documentElement.scrollWidth` has to equal `innerWidth`. Rules that size things
+  by window height must not apply to portrait windows.
 
 ## Tool logos
 
