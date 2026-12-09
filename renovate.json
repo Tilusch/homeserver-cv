@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Zurich",
+  "schedule": ["before 7am on monday"],
+  "labels": ["dependencies"],
+  "ignorePaths": ["site/**"],
+  "packageRules": [
+    {
+      "description": "The site image tag is set by the build workflow, not Renovate",
+      "matchPackageNames": ["ghcr.io/tilusch/homeserver-cv"],
+      "enabled": false
+    },
+    {
+      "description": "nginx base image and CI actions: automerge minor and patch updates",
+      "matchManagers": ["dockerfile", "github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    }
+  ]
+}

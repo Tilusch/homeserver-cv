@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Til Heini, Kubernetes Platform Engineer</title>
+<meta name="claude:search" content="Personal landing page of Til Heini, a senior DevOps and platform engineer for Kubernetes. Scrolling flies around a 3D paper model of a Kubernetes platform that builds itself in eight areas of work, from cloud infrastructure and GitOps with Argo CD to resilience and observability, each with the logos of its tools. Then a self-run k3s cluster with public repositories and links to its live Argo CD and Grafana, experience, certifications and contact links. Kubernetes blue blueprint look with a white model. Also a portfolio, CV site or online résumé.">
+<meta name="description" content="Til Heini, senior DevOps and platform engineer. Kubernetes platforms from the ground up: cloud landing zones, GitOps with Argo CD, CI/CD, networking, security, resilience and observability.">
+<meta name="theme-color" content="#326ce5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23326ce5' d='M32 3 54.7 13.9 60.3 38.4 44.6 58.1H19.4L3.7 38.4 9.3 13.9z'/%3E%3Cpath fill='%23fff' d='M17 21h30v7H36v22h-8V28H17z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+// The page ships as a plain document. Before the first paint, switch to the 3D
+// journey unless the reader chose the plain view or prefers reduced motion.
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('th-plain'); } catch (e) {}
+  var plain = saved === '1' || (saved === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!plain) document.documentElement.classList.remove('plain');
+})();
+</script>
+<noscript><style>.sync-pill, .plain-toggle { display: none; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#skills">Skip to skills</a>
+
+<!-- The 3D model. Decorative: every fact on this page is in the HTML below. -->
+<div class="stage" aria-hidden="true">
+  <canvas id="world"></canvas>
+  <div class="stage-shade"></div>
+  <div id="callouts" class="callouts"></div>
+</div>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Til Heini, back to top">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 53.9 14.5 59.3 38.2 44.2 57.2H19.8L4.7 38.2 10.1 14.5z"/><path class="brand-t" d="M19 22h26v6.5H35.5V48h-7V28.5H19z"/></svg>
+    <span class="brand-name">Til Heini</span>
+  </a>
+  <nav class="bar-nav" id="site-nav" aria-label="Sections">
+    <a href="#skills">Skills</a>
+    <a href="#cluster">Cluster</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bar-tools">
+    <a class="sync-pill" id="sync-pill" href="#skills" data-state="OutOfSync" title="How much of the platform is built. Scroll to sync.">
+      <span class="sync-dot" aria-hidden="true"></span>
+      <span class="sync-text"><span id="sync-state">OutOfSync</span> <span id="sync-count">0/8</span></span>
+    </a>
+    <button class="plain-toggle" id="plain-toggle" type="button" aria-pressed="false" title="Switch the 3D journey off and show everything as a plain page">Plain view</button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ───────────── Hero ───────────── -->
+<section class="hero" id="top" data-key="0">
+  <div class="hero-copy">
+    <p class="eyebrow">Senior DevOps / Platform Engineer</p>
+    <h1 class="name" aria-label="Til Heini"><span>Til</span> <span>Heini</span></h1>
+    <p class="lead">I build and run Kubernetes platforms that have to stay up. From 2023 to 2026 that meant managed clusters for regulated banks at Swisscom.</p>
+    <p class="sublead"><span class="when-3d">This page is the blueprint of such a platform. Scroll and it syncs, one area of my work at a time.</span><span class="when-plain">Below: what I do in eight areas, my own cluster, then my experience, certifications and contact.</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#skills"><span class="when-3d">Start the sync</span><span class="when-plain">See the skills</span> <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-line" href="https://github.com/Tilusch" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Skills: eight areas ───────────── -->
+<section class="journey" id="skills" aria-labelledby="skills-h">
+  <div class="journey-head">
+    <h2 id="skills-h">Skills, in eight areas</h2>
+    <p>The areas a platform team is measured on. Each lists what I did and the tools I did it with.</p>
+  </div>
+
+  <article class="station" id="area-cloud" data-key="1" data-area="1">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 01/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/terraform.svg" width="44" height="44" alt="" title="Terraform"><img src="icons/tools/ansible.svg" width="44" height="44" alt="" title="Ansible"><img src="icons/tools/aws.svg" width="44" height="44" alt="" title="AWS"><img src="icons/tools/azure.svg" width="44" height="44" alt="" title="Azure"></div>
+        <h3>Cloud and infrastructure as code</h3>
+      </div>
+      <p class="claim">Every environment starts as code, so it can be reviewed, repeated and rebuilt.</p>
+      <ul class="did">
+        <li>Built and maintained a Kubernetes landing zone on AWS EKS and Azure AKS with Terraform.</li>
+        <li>Introduced Ansible at MySign and automated recurring operations work with it.</li>
+        <li>Also worked with Linode LKE, GKE, OVH, Hetzner, VMware and bare metal.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>Terraform</li><li>Ansible</li><li>AWS EKS</li><li>Azure AKS</li></ul></dd></div>
+        <div><dt>Also used</dt><dd><ul><li>Linode LKE</li><li>GKE</li><li>OVH</li><li>Hetzner</li><li>VMware</li><li>Bare metal</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-kubernetes" data-key="2" data-area="2">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 02/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/kubernetes.svg" width="44" height="44" alt="" title="Kubernetes"><img src="icons/tools/helm.svg" width="44" height="44" alt="" title="Helm"><img src="icons/tools/docker.svg" width="44" height="44" alt="" title="Docker"></div>
+        <h3>Kubernetes platform</h3>
+      </div>
+      <p class="claim">Managed clusters for regulated banks, kept secure, current and available.</p>
+      <ul class="did">
+        <li>Ran and developed managed Kubernetes clusters for finance customers with strict security, availability and compliance requirements.</li>
+        <li>Planned and carried out Kubernetes upgrades, lifecycle and maintenance work.</li>
+        <li>Operated containerised platform components, including a Kafka cluster on Kubernetes.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>Kubernetes</li><li>Helm</li><li>Docker</li></ul></dd></div>
+        <div><dt>Also used</dt><dd><ul><li>Helmfile</li><li>Kafka on Kubernetes</li><li>k3s</li><li>Linux</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-cicd" data-key="3" data-area="3">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 03/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/gitlab.svg" width="44" height="44" alt="" title="GitLab"><img src="icons/tools/renovate.svg" width="44" height="44" alt="" title="Renovate"><img src="icons/tools/harbor.svg" width="44" height="44" alt="" title="Harbor"></div>
+        <h3>CI/CD</h3>
+      </div>
+      <p class="claim">Pipelines that take a change from merge request to release without manual steps.</p>
+      <ul class="did">
+        <li>Automated build and deployment processes with GitLab CI, and trained the team to use it.</li>
+        <li>Used Renovate to keep dependencies current through automated merge requests.</li>
+        <li>Built the CI/CD pipeline at MySign with GitLab CI, Helmfile and Docker, and wrote the Helm charts for it.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>GitLab CI</li><li>Renovate</li></ul></dd></div>
+        <div><dt>Also used</dt><dd><ul><li>Harbor</li><li>JFrog Artifactory</li><li>GitHub Actions</li><li>Helm charts</li><li>Docker</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-gitops" data-key="4" data-area="4">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 04/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/argo.svg" width="44" height="44" alt="" title="Argo CD"><img src="icons/tools/gitlab.svg" width="44" height="44" alt="" title="GitLab"><img src="icons/tools/helm.svg" width="44" height="44" alt="" title="Helm"></div>
+        <h3>GitOps</h3>
+      </div>
+      <p class="claim">Git holds the desired state. Argo CD keeps every cluster in line with it.</p>
+      <ul class="did">
+        <li>Argo CD is one of my main tools. I integrated, configured and ran it as the delivery engine of the workload management stack at Swisscom.</li>
+        <li>Automated operations and deployments end to end: changes reach a cluster through Git, reviewed, versioned and simple to roll back.</li>
+        <li>My own cluster runs the same way: from one Git repository, Argo CD manages every app and itself.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>Argo CD</li></ul></dd></div>
+        <div><dt>Works with</dt><dd><ul><li>GitLab</li><li>Git</li><li>Helm</li><li>Helmfile</li><li>Renovate</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-networking" data-key="5" data-area="5">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 05/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/cilium.svg" width="44" height="44" alt="" title="Cilium"><img src="icons/tools/istio.svg" width="44" height="44" alt="" title="Istio"></div>
+        <h3>Networking</h3>
+      </div>
+      <p class="claim">Traffic gets in, moves between services and stays within policy.</p>
+      <ul class="did">
+        <li>Integrated, configured and ran Cilium and Istio as part of the platform stack.</li>
+        <li>Developed and improved the ingress solutions of the platform.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>Cilium</li><li>Istio</li></ul></dd></div>
+        <div><dt>Also used</dt><dd><ul><li>Ingress</li><li>Service mesh</li><li>Traefik</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-security" data-key="6" data-area="6">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 06/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/eso.svg" width="44" height="44" alt="" title="External Secrets Operator"><img src="icons/tools/cert-manager.svg" width="44" height="44" alt="" title="cert-manager"><img src="icons/tools/dex.svg" width="44" height="44" alt="" title="Dex"></div>
+        <h3>Security</h3>
+      </div>
+      <p class="claim">Secrets, certificates and access, handled as part of the platform.</p>
+      <ul class="did">
+        <li>Developed the secrets solution of the platform with External Secrets Operator.</li>
+        <li>Worked to the security and compliance requirements of regulated banking customers.</li>
+        <li>On my own cluster, cert-manager issues the TLS certificates and Dex handles single sign-on.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>External Secrets Operator</li></ul></dd></div>
+        <div><dt>Also used</dt><dd><ul><li>cert-manager</li><li>Dex</li><li>Kubernetes Secrets</li><li>DevSecOps</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-resilience" data-key="7" data-area="7">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 07/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/velero.svg" width="44" height="44" alt="" title="Velero"><img src="icons/tools/argo.svg" width="44" height="44" alt="" title="Argo CD"></div>
+        <h3>Resilience</h3>
+      </div>
+      <p class="claim">Backups, on-call and fixes that last, so an incident stays small.</p>
+      <ul class="did">
+        <li>Developed the backup solution of the platform with Velero.</li>
+        <li>On-call duty for the production clusters, with lasting fixes after incidents.</li>
+        <li>Self-healing by design: Argo CD puts back whatever drifts from the state in Git.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>Velero</li></ul></dd></div>
+        <div><dt>In practice</dt><dd><ul><li>Backup and restore</li><li>On-call duty</li><li>Incident follow-up</li><li>Self-healing</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="station" id="area-observability" data-key="8" data-area="8">
+    <div class="sheet">
+      <header class="sheet-head"><span class="sheet-no">Sheet 08/08</span><span class="sheet-state" data-state="OutOfSync">OutOfSync</span></header>
+      <div class="sheet-title">
+        <div class="logos" aria-hidden="true"><img src="icons/tools/prometheus.svg" width="44" height="44" alt="" title="Prometheus"><img src="icons/tools/grafana.svg" width="44" height="44" alt="" title="Grafana"><img src="icons/tools/kiali.svg" width="44" height="44" alt="" title="Kiali"><img src="icons/tools/logging-operator.svg" width="44" height="44" alt="" title="Logging operator"></div>
+        <h3>Observability</h3>
+      </div>
+      <p class="claim">Metrics, logs and alerts for every cluster, so the team sees a problem early.</p>
+      <ul class="did">
+        <li>Developed the monitoring, logging and alerting solutions at Swisscom with Prometheus, Grafana and the Logging operator.</li>
+        <li>Built the monitoring stack at MySign on Prometheus, Grafana and Alertmanager.</li>
+        <li>Used Kiali to see how traffic moves through the Istio service mesh.</li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Main tools</dt><dd><ul><li>Prometheus</li><li>Grafana</li><li>Kiali</li></ul></dd></div>
+        <div><dt>Also used</dt><dd><ul><li>Alertmanager</li><li>Logging operator (kube-logging)</li></ul></dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<!-- ───────────── Synced: the finished platform ───────────── -->
+<section class="synced" id="synced" data-key="9">
+  <div class="synced-copy">
+    <p class="eyebrow"><span class="check" aria-hidden="true"></span> Synced 8/8</p>
+    <h2>Eight areas, one platform.</h2>
+    <p class="lead">Every layer declared in Git, delivered by Argo CD and watched in production. It also heals itself.</p>
+    <div class="heal" id="heal">
+      <p class="heal-ask"><strong>Try it.</strong> <span id="heal-how">Click a pod in the model to delete it.</span></p>
+      <dl class="heal-stats">
+        <div><dt>Pods running</dt><dd><span id="pods-ready">20</span>/<span id="pods-total">20</span></dd></div>
+        <div><dt>Deleted by you</dt><dd id="pods-killed">0</dd></div>
+        <div><dt>Replaced</dt><dd id="pods-healed">0</dd></div>
+      </dl>
+      <p class="heal-log" id="heal-log" role="status" aria-live="polite">No pod has been deleted yet.</p>
+      <button class="btn btn-line btn-small" id="heal-button" type="button">Delete a random pod</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── My own cluster ───────────── -->
+<section class="paper" id="cluster" aria-labelledby="cluster-h">
+  <div class="paper-inner">
+    <header class="paper-head">
+      <p class="eyebrow">Not only on paper</p>
+      <h2 id="cluster-h">My own cluster</h2>
+      <p class="paper-lead">At home I run a k3s server the way I run platforms at work: everything is declared in Git, and Argo CD keeps the cluster in line with it. The repositories are public.</p>
+    </header>
+
+    <ul class="stack" aria-label="What runs on the cluster">
+      <li><img src="icons/tools/k3s.svg" width="44" height="44" alt="">K3s</li>
+      <li><img src="icons/tools/argo.svg" width="44" height="44" alt="">Argo CD</li>
+      <li><img src="icons/tools/traefik.svg" width="44" height="44" alt="">Traefik</li>
+      <li><img src="icons/tools/cert-manager.svg" width="44" height="44" alt="">cert-manager</li>
+      <li><img src="icons/tools/dex.svg" width="44" height="44" alt="">Dex</li>
+      <li><img src="icons/tools/prometheus.svg" width="44" height="44" alt="">Prometheus</li>
+      <li><img src="icons/tools/grafana.svg" width="44" height="44" alt="">Grafana</li>
+    </ul>
+
+    <div class="live">
+      <h3 class="live-h">Live apps</h3>
+      <ul class="live-list">
+        <li>
+          <a class="live-card" href="https://argocd.tilheini.ch" rel="noopener">
+            <img src="icons/tools/argo.svg" width="56" height="56" alt="">
+            <span class="live-text"><span class="live-name">Argo CD <span aria-hidden="true">↗</span></span><span class="live-host">argocd.tilheini.ch</span></span>
+            <span class="live-note">Sign-in required</span>
+          </a>
+        </li>
+        <li>
+          <a class="live-card" href="https://grafana.tilheini.ch" rel="noopener">
+            <img src="icons/tools/grafana.svg" width="56" height="56" alt="">
+            <span class="live-text"><span class="live-name">Grafana <span aria-hidden="true">↗</span></span><span class="live-host">grafana.tilheini.ch</span></span>
+            <span class="live-note">Sign-in required</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <ul class="repos">
+      <li>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/argo.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-argocd" rel="noopener">homeserver-argocd <span aria-hidden="true">↗</span></a></h3>
+        <p>The GitOps root. Argo CD manages itself and every other app with the app-of-apps pattern, synced automatically with prune and self-heal.</p>
+      </li>
+      <li>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/prometheus.svg" width="36" height="36" alt=""><img src="icons/tools/grafana.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-monitoring" rel="noopener">homeserver-monitoring <span aria-hidden="true">↗</span></a></h3>
+        <p>Prometheus collects the metrics and Grafana shows them, with dashboards for the node and for Kubernetes.</p>
+      </li>
+      <li>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/cert-manager.svg" width="36" height="36" alt=""><img src="icons/tools/traefik.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-cert-manager" rel="noopener">homeserver-cert-manager <span aria-hidden="true">↗</span></a></h3>
+        <p>cert-manager with Let's Encrypt issuers, so each ingress gets its TLS certificate through Traefik.</p>
+      </li>
+      <li>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/dex.svg" width="36" height="36" alt=""><img src="icons/tools/github.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-dex" rel="noopener">homeserver-dex <span aria-hidden="true">↗</span></a></h3>
+        <p>Dex as the central login. Argo CD and Grafana sign in through it with GitHub.</p>
+      </li>
+    </ul>
+    <p class="methods"><span>Housekeeping</span> Wrapper Helm charts · Chart updates from Renovate · GitHub Actions renders each change</p>
+  </div>
+</section>
+
+<!-- ───────────── How I work ───────────── -->
+<section class="paper" id="working" aria-labelledby="working-h">
+  <div class="paper-inner">
+    <header class="paper-head">
+      <p class="eyebrow">Beyond the tooling</p>
+      <h2 id="working-h">How I work with people</h2>
+    </header>
+    <ul class="trio">
+      <li>
+        <img src="icons/group.svg" width="48" height="47" alt="">
+        <h3>Team coach</h3>
+        <p>For one year I coached the team at Swisscom: performance reviews, end-of-year feedback, and planning and leading the team meetings.</p>
+      </li>
+      <li>
+        <img src="icons/user.svg" width="48" height="47" alt="">
+        <h3>Teaching</h3>
+        <p>I trained my colleagues in GitLab CI, so the whole team could build and maintain pipelines.</p>
+      </li>
+      <li>
+        <img src="icons/svc.svg" width="48" height="47" alt="">
+        <h3>Working with customers</h3>
+        <p>I worked with customers, internal teams and external partners on technical questions and on improving the platform.</p>
+      </li>
+    </ul>
+    <p class="methods"><span>Methods</span> Scrum · Kanban · Agile project management · Jira</p>
+  </div>
+</section>
+
+<!-- ───────────── Experience ───────────── -->
+<section class="paper" id="experience" aria-labelledby="experience-h">
+  <div class="paper-inner">
+    <header class="paper-head">
+      <p class="eyebrow">Revision history</p>
+      <h2 id="experience-h">Experience</h2>
+    </header>
+    <ol class="log">
+      <li class="log-item">
+        <div class="log-when"><span class="log-years">2023 – 2026</span><span class="log-span">Jan 2023 to Aug 2026</span></div>
+        <div class="log-what">
+          <h3>DevOps Engineer III <span class="at">Swisscom</span></h3>
+          <p class="log-where">Container Platform Engineering &amp; Operation, Zürich</p>
+          <ul>
+            <li>Ran and developed managed Kubernetes clusters for customers in regulated finance and banking, with high demands on security, availability and compliance.</li>
+            <li>Kept the platforms stable and secure, including on-call duty, Kubernetes upgrades, lifecycle work and lasting fixes after incidents.</li>
+            <li>Developed and operated the Kubernetes workload management stack from CNCF components: Prometheus, Grafana, Argo CD, Cilium, Istio and Velero.</li>
+            <li>Built and maintained a Kubernetes landing zone on AWS EKS and Azure AKS with Terraform.</li>
+            <li>Automated operations and deployments with infrastructure as code, GitOps and Renovate, and trained the team in GitLab CI.</li>
+            <li>Ran containerised platform components on public cloud, including a Kafka cluster on Kubernetes.</li>
+            <li>Team coach for one year.</li>
+          </ul>
+          <figure class="quote">
+            <blockquote lang="de">
+              <p>«Til Heini verfügt über sehr fundiertes Fachwissen und hat umfangreiche Erfahrung in seinem Aufgabenbereich.»</p>
+              <p>«Von Vorgesetzten, Mitarbeitenden und Kunden war er anerkannt und wurde geschätzt.»</p>
+            </blockquote>
+            <figcaption>Two sentences from the Swisscom reference letter (Arbeitszeugnis, 2026), word for word in the original German.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="log-item">
+        <div class="log-when"><span class="log-years">2020 – 2022</span></div>
+        <div class="log-what">
+          <h3>DevOps Engineer <span class="at">MySign</span></h3>
+          <ul>
+            <li>Built and maintained cloud-native infrastructure on bare-metal Kubernetes and Linode LKE.</li>
+            <li>Built the monitoring stack on Prometheus, Grafana and Alertmanager.</li>
+            <li>Built the CI/CD pipeline with GitLab CI, Helmfile, Docker and Kubernetes, and wrote the Helm charts.</li>
+            <li>Introduced Ansible.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="log-item">
+        <div class="log-when"><span class="log-years">2016 – 2020</span></div>
+        <div class="log-what">
+          <h3>Apprenticeship in IT, systems engineering <span class="at">Kallysoft Informatik</span></h3>
+          <p class="log-where">Informatiker EFZ, Fachrichtung Systemtechnik. Final grade 5.1 out of 6.</p>
+          <ul>
+            <li>First- to third-level support for customers and in operations.</li>
+            <li>Administered the Linux, Docker and vSphere environments.</li>
+            <li>Final project: built a bare-metal Kubernetes infrastructure and migrated the Docker environment to it.</li>
+            <li>Automated processes with Ansible.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────── Certifications ───────────── -->
+<section class="paper paper-tint" id="certifications" aria-labelledby="certifications-h">
+  <div class="paper-inner">
+    <header class="paper-head">
+      <p class="eyebrow">Approved</p>
+      <h2 id="certifications-h">Certifications</h2>
+    </header>
+    <ul class="certs">
+      <li>
+        <img src="icons/control-plane.svg" width="48" height="47" alt="">
+        <div><h3>Certified Kubernetes Administrator</h3><p>CKA · Cloud Native Computing Foundation</p><p class="cert-date">Passed October 2024</p></div>
+      </li>
+      <li>
+        <img src="icons/pod.svg" width="48" height="47" alt="">
+        <div><h3>Certified Kubernetes Application Developer</h3><p>CKAD · Cloud Native Computing Foundation</p><p class="cert-date">Passed November 2024</p></div>
+      </li>
+      <li>
+        <span class="cert-mark" aria-hidden="true">AZ</span>
+        <div><h3>Microsoft Certified: Azure Fundamentals</h3><p>AZ-900 · Microsoft</p></div>
+      </li>
+      <li>
+        <span class="cert-mark" aria-hidden="true">AWS</span>
+        <div><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services</p></div>
+      </li>
+    </ul>
+    <div class="facts">
+      <div><h3>Languages</h3><p>German · English · French</p></div>
+      <div><h3>Off duty</h3><p>Photography · Music · Longboard dancing · Linux</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Contact ───────────── -->
+<section class="contact" id="contact" data-key="10" aria-labelledby="contact-h">
+  <div class="contact-copy">
+    <p class="eyebrow">Next revision</p>
+    <h2 id="contact-h">Need a platform that just runs?</h2>
+    <p class="lead">I am happy to talk about Kubernetes platforms, GitOps and the teams that run them.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="https://github.com/Tilusch" rel="noopener">github.com/Tilusch <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="#top">Back to the blueprint <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Til Heini. A static page: no cookies, no tracking.</p>
+  <p>Icons from the <a href="https://github.com/kubernetes/community/tree/master/icons" rel="noopener">Kubernetes Icons Set</a>, CC BY 4.0. Tool logos are the marks of each project, taken from <a href="https://github.com/cncf/artwork" rel="noopener">CNCF artwork</a>, the projects’ own repositories, <a href="https://devicon.dev/" rel="noopener">Devicon</a> and <a href="https://simpleicons.org/" rel="noopener">Simple Icons</a>; names and logos belong to their owners. Kubernetes is a registered trademark of The Linux Foundation. 3D with <a href="https://threejs.org/" rel="noopener">three.js</a>.</p>
+</footer>
+
+<!-- Title block of the drawing: where you are, and a wheel to jump between the eight areas -->
+<aside class="hud" id="hud">
+  <nav class="wheel" aria-label="Skill areas">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true">
+      <polygon class="wheel-ring" points="0,-46 32.53,-32.53 46,0 32.53,32.53 0,46 -32.53,32.53 -46,0 -32.53,-32.53"/>
+      <g class="wheel-spokes">
+        <line x1="0" y1="0" x2="0" y2="-46"/><line x1="0" y1="0" x2="32.53" y2="-32.53"/><line x1="0" y1="0" x2="46" y2="0"/><line x1="0" y1="0" x2="32.53" y2="32.53"/><line x1="0" y1="0" x2="0" y2="46"/><line x1="0" y1="0" x2="-32.53" y2="32.53"/><line x1="0" y1="0" x2="-46" y2="0"/><line x1="0" y1="0" x2="-32.53" y2="-32.53"/>
+      </g>
+    </svg>
+    <ol>
+      <li style="--x:0;--y:-46"><a href="#area-cloud" data-area="1"><span>Cloud and infrastructure as code</span></a></li>
+      <li style="--x:32.53;--y:-32.53"><a href="#area-kubernetes" data-area="2"><span>Kubernetes platform</span></a></li>
+      <li style="--x:46;--y:0"><a href="#area-cicd" data-area="3"><span>CI/CD</span></a></li>
+      <li style="--x:32.53;--y:32.53"><a href="#area-gitops" data-area="4"><span>GitOps</span></a></li>
+      <li style="--x:0;--y:46"><a href="#area-networking" data-area="5"><span>Networking</span></a></li>
+      <li style="--x:-32.53;--y:32.53"><a href="#area-security" data-area="6"><span>Security</span></a></li>
+      <li style="--x:-46;--y:0"><a href="#area-resilience" data-area="7"><span>Resilience</span></a></li>
+      <li style="--x:-32.53;--y:-32.53"><a href="#area-observability" data-area="8"><span>Observability</span></a></li>
+    </ol>
+  </nav>
+  <dl class="hud-cells" aria-hidden="true">
+    <div><dt>Drawing</dt><dd>Kubernetes platform</dd></div>
+    <div><dt>Sheet</dt><dd id="hud-sheet">00/08</dd></div>
+    <div class="hud-area"><dt>Area</dt><dd id="hud-area">Overview</dd></div>
+    <div class="hud-state"><dt>State</dt><dd id="hud-state">Desired</dd></div>
+  </dl>
+</aside>
+
+<p class="scroll-cue" id="scroll-cue" aria-hidden="true">Scroll to sync</p>
+<p class="pod-tip" id="pod-tip" aria-hidden="true"></p>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

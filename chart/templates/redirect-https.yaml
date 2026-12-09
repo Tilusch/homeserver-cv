@@ -1,0 +1,9 @@
+# Sends plain http:// visitors to https://. Requests that already use https pass through unchanged.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true

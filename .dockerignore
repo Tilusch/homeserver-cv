@@ -1,0 +1,9 @@
+# Only the site, the nginx config and the Dockerfile go into the image.
+*
+!Dockerfile
+!nginx/
+!site/
+# Not served (see site/README.md)
+site/build
+site/LICENSES
+site/README.md
