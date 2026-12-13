@@ -1,3 +1,4 @@
+# Custom chart, no upstream chart to wrap: the site's own image and four small manifests.
 apiVersion: v2
 name: website
 description: tilheini.ch, the static personal site, served by nginx behind Traefik
