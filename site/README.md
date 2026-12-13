@@ -41,7 +41,7 @@ Suggested caching: long cache for `fonts/`, `icons/` and `js/vendor/`; short or 
 | `js/vendor/three.bundle.min.js` | three.js r187, only the parts in use (see below). |
 | `icons/` | Official Kubernetes icons used on the page and in the model. |
 | `icons/tools/` | Tool logos, each in its own colours, all in the same 64 x 64 box (see below). |
-| `fonts/` | Archivo (variable) and IBM Plex Mono, self-hosted. |
+| `fonts/` | Inter, one variable file with all weights (see "Type"). |
 | `build/` | Not served: the entry file of the three.js bundle, the logo generator and the logo source files. |
 
 ### Changing content
@@ -61,6 +61,21 @@ Suggested caching: long cache for `fonts/`, `icons/` and `js/vendor/`; short or 
   sections carry `data-key` 9 and 10, and the wheel in the status block lists the areas too.
 - Colours: `--sheet` (Kubernetes blue, `#326ce5`) and friends in `css/site.css`, and `PAL`
   in `js/kit.js` for the model.
+
+### Type
+
+- One typeface, Inter, shipped with the site as one variable file (`fonts/inter-var.woff2`,
+  latin subset, weights 100 to 900 plus the optical-size axis, so large sizes switch to the
+  display cut by themselves). Every device draws the same letters in the same place; no
+  system font is used unless the file fails to load.
+- Nothing is set in capitals: no `text-transform: uppercase`, and no monospace labels.
+  Monospace is left for the two bits of terminal output only (the pod log line and the pod tip).
+- Optical margins: large letters carry a gap on their left, so the name and the big headings
+  are pulled left until their first stroke starts where the text below starts. The two
+  numbers for the name (`.name span`) belong to the words "Til" and "Heini" in Inter;
+  measure again if the name, the font or its weight changes.
+- Arrows are drawn in CSS (`.arrow`), not typed as characters, so they look the same on
+  every device and never turn into emoji.
 
 ### Layouts
 
@@ -113,7 +128,8 @@ If the code starts using another three.js class, add its name to `build/three-en
 
 - Site code and text: © Til Heini.
 - three.js: MIT, see `LICENSES/three.js-MIT.txt`.
-- Fonts: Archivo and IBM Plex Mono, SIL Open Font License 1.1, see `LICENSES/`.
+- Font: Inter (variable, latin subset, from Fontsource 5.3.1), SIL Open Font License 1.1,
+  see `LICENSES/Inter-OFL.txt`.
 - Icons: Kubernetes Icons Set from https://github.com/kubernetes/community/tree/master/icons,
   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: files
   optimised with SVGO and given width and height attributes. Kubernetes is a registered
