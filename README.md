@@ -46,7 +46,7 @@ Everything is set in `chart/values.yaml`. Each value has a row here that says wh
 | `host` | Host name of the Ingress and the certificate. |
 | `clusterIssuer` | The cert-manager ClusterIssuer that signs the certificate. |
 | `replicas` | ? Number of nginx pods. |
-| `resources` | ? CPU and memory of the nginx container. |
+| `resources` | Reserves what nginx needs at least. No limit is set, as in every homeserver repo. |
 
 A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
 
