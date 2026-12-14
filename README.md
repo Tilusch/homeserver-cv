@@ -9,7 +9,7 @@ Dockerfile             # nginx-unprivileged + site/ (without build/, LICENSES/, 
 chart/                 # Deployment, Service, Ingress (Let's Encrypt), http -> https redirect
 .github/workflows/
   build.yaml           # builds and pushes the image, then sets chart/values.yaml image.tag
-  helm-template.yaml   # renders the chart on every PR
+  helm-template.yaml   # lints and renders the chart and checks the rules on every PR
 renovate.json          # nginx base image + GitHub Actions updates
 ```
 
@@ -36,18 +36,47 @@ No Secret has to be created. cert-manager creates the TLS Secret `website-tls` i
 
 ## Configuration
 
-Everything is set in `chart/values.yaml`:
+Everything is set in `chart/values.yaml`. Each value has a row here that says why it is set:
 
-| Value | What |
+| `chart/values.yaml` | Why it is set |
 |---|---|
-| `image.tag` | Image version. The build workflow sets it, don't edit it by hand |
-| `host` | Host name of the Ingress and the certificate |
-| `clusterIssuer` | cert-manager ClusterIssuer that signs the certificate |
-| `replicas` | Number of nginx pods |
-| `resources` | CPU and memory of the nginx container |
+| `image.repository` | The site's image on GitHub Container Registry. The build workflow pushes it there. |
+| `image.tag` | Image version. The build workflow sets it on every change to `site/`, `nginx/` or the `Dockerfile`. Don't edit it by hand. |
+| `image.pullPolicy` | ? Pulls the image only when the node doesn't have it yet. |
+| `host` | Host name of the Ingress and the certificate. |
+| `clusterIssuer` | The cert-manager ClusterIssuer that signs the certificate. |
+| `replicas` | ? Number of nginx pods. |
+| `resources` | ? CPU and memory of the nginx container. |
+
+A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
+
+The templates hold three more decisions:
+
+- The container's root filesystem is read-only. An `emptyDir` at `/tmp` holds nginx's pid file and temp files.
+- The `redirect-https` Middleware sends plain `http://` visitors to `https://`. Requests that already use https pass through unchanged.
+- The Ingress uses that Middleware through its `router.middlewares` annotation. The format is `<namespace>-<name>@kubernetescrd`.
 
 ## How a change goes live
 
 1. Edit something in `site/`, `nginx/` or the `Dockerfile`, then push to `main`.
 2. build builds `ghcr.io/tilusch/homeserver-cv:sha-<commit>`, pushes it, and commits the new tag into `chart/values.yaml`.
 3. Argo CD sees the new tag and rolls out the new pod. The old one keeps serving until the new one is ready, so there's no downtime.
+
+The same build runs when `.dockerignore` or the build workflow itself changes. A pull request only builds the image and pushes nothing. The workflow needs two permissions: `contents: write` to commit the new image tag, and `packages: write` to push to ghcr.io.
+
+`.dockerignore` lets only the site, the nginx config and the Dockerfile into the image. `site/build`, `site/LICENSES` and `site/README.md` are left out because they are not served, see `site/README.md`.
+
+## Rules
+
+`AGENTS.md` holds the rules that need judgment. It is the same file in every homeserver repo. The rules a program can decide are checked by `rules/check.py` in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd): the YAML style, no comments in YAML, templates and ignore files, and a row in the table above for every value. To run it, clone homeserver-argocd next to this repo:
+
+```bash
+pip install -r ../homeserver-argocd/rules/requirements.txt
+```
+```bash
+python3 ../homeserver-argocd/rules/check.py
+```
+
+CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders the chart twice, from the pull request and from its base, and writes what differs into the summary of the run.
+
+The check doesn't read the `Dockerfile`, the nginx config or the site's code, so their comments stay.

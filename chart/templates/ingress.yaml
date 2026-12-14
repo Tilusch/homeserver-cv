@@ -6,7 +6,6 @@ metadata:
     app.kubernetes.io/name: {{ .Release.Name }}
   annotations:
     cert-manager.io/cluster-issuer: {{ .Values.clusterIssuer }}
-    # http:// -> https:// (templates/redirect-https.yaml), format <namespace>-<name>@kubernetescrd
     traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-redirect-https@kubernetescrd
 spec:
   ingressClassName: traefik

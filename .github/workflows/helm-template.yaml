@@ -14,5 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: azure/setup-helm@v4
+      - name: Lint chart
+        run: helm lint ./chart
       - name: Render chart
         run: helm template website ./chart -n website > /dev/null
+      - name: Check the rules
+        uses: Tilusch/homeserver-argocd/rules@d88a0c71080de0fdc126e5456223bcb124f13c2d
+        with:
+          render: helm template website ./chart -n website
