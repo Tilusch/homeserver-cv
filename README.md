@@ -79,4 +79,6 @@ python3 ../homeserver-argocd/rules/check.py
 
 CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders the chart twice, from the pull request and from its base, and writes what differs into the summary of the run. The description of the pull request has to say in one line what that difference should be (`Rendered diff: none`, `Rendered diff: versions`, or the objects that differ, such as `Rendered diff: Deployment web`), and the run fails when it is another one. Renovate writes `Rendered diff: versions` into its own pull requests. It also scans the Git history for secrets and validates the rendered manifests against the schemas of Kubernetes and of the CRDs. The README of homeserver-argocd describes all of it.
 
+The checker changes for this repo only when the commit in the `uses:` line of that workflow changes. Renovate leaves it alone. To move it, put a newer commit of homeserver-argocd's `main` there and copy `AGENTS.md` from homeserver-argocd, in one pull request. The check fails when the two don't belong together.
+
 The check doesn't read the `Dockerfile`, the nginx config or the site's code, so their comments stay.
