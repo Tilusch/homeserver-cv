@@ -1,7 +1,5 @@
 name: build
 
-# Builds the site image, pushes it to GitHub Container Registry and points the chart at it.
-# Argo CD then rolls it out. Pull requests only build (no push).
 on:
   push:
     branches: [main]
@@ -15,8 +13,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write    # commit the new image tag
-  packages: write    # push to ghcr.io
+  contents: write
+  packages: write
 
 env:
   IMAGE: ghcr.io/tilusch/homeserver-cv

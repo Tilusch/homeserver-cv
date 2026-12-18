@@ -41,7 +41,7 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
-            - name: tmp            # nginx pid file and temp files
+            - name: tmp
               mountPath: /tmp
       volumes:
         - name: tmp

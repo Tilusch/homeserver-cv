@@ -4,6 +4,7 @@
   "timezone": "Europe/Zurich",
   "schedule": ["before 7am on monday"],
   "labels": ["dependencies"],
+  "prBodyNotes": ["Rendered diff: versions"],
   "ignorePaths": ["site/**"],
   "packageRules": [
     {
@@ -16,6 +17,12 @@
       "matchManagers": ["dockerfile", "github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
+    },
+    {
+      "description": "Approve checker updates from main after reviewing the matching AGENTS.md",
+      "matchDepNames": ["Tilusch/homeserver-argocd"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }
