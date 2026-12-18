@@ -46,7 +46,7 @@ Everything is set in `chart/values.yaml`. Each value has a row here that says wh
 | `host` | Host name of the Ingress and the certificate. |
 | `clusterIssuer` | The cert-manager ClusterIssuer that signs the certificate. |
 | `replicas` | ? Number of nginx pods. |
-| `resources` | Reserves what nginx needs at least. No limit is set, as in every homeserver repo. |
+| `resources` | Reserves CPU and memory for nginx when Kubernetes schedules the pod. |
 
 A row that starts with `?` says what the value does, because nothing records why it is set. The check lets such a row pass and lists it as a warning until somebody fills in the reason.
 
@@ -58,7 +58,7 @@ The templates hold three more decisions:
 
 ## How a change goes live
 
-1. Edit something in `site/`, `nginx/` or the `Dockerfile`, then push to `main`.
+1. Edit something in `site/`, `nginx/` or the `Dockerfile`, then open a pull request. The build runs when it merges into `main`.
 2. build builds `ghcr.io/tilusch/homeserver-cv:sha-<commit>`, pushes it, and commits the new tag into `chart/values.yaml`.
 3. Argo CD sees the new tag and rolls out the new pod. The old one keeps serving until the new one is ready, so there's no downtime.
 
@@ -68,17 +68,10 @@ The same build runs when `.dockerignore` or the build workflow itself changes. A
 
 ## Rules
 
-`AGENTS.md` holds the rules that need judgment. It is the same file in every homeserver repo. The rules a program can decide are checked by `rules/check.py` in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd): the YAML style, no comments in YAML, templates and ignore files, and a row in the table above for every value. To run it, clone homeserver-argocd next to this repo:
+Read [AGENTS.md](AGENTS.md) before editing. Include one `Rendered diff:` line in the pull request description. Use `none`, `versions` or the exact list of changed objects, for example `Rendered diff: Deployment website`. Bot and `renovate/` pull requests default to `versions` and can only declare `none` or `versions`.
 
-```bash
-pip install -r ../homeserver-argocd/rules/requirements.txt
-```
-```bash
-python3 ../homeserver-argocd/rules/check.py
-```
+CI reports changed field paths. A missing comparison or a mismatch fails the check. See the [shared rules](https://github.com/Tilusch/homeserver-argocd#rules) for version checks, schema validation and secret scanning.
 
-CI runs the same check on every pull request, at the commit of homeserver-argocd that `.github/workflows/helm-template.yaml` pins. On a pull request it also renders the chart twice, from the pull request and from its base, and writes what differs into a comment on the pull request, for which the workflow has `pull-requests: write`. The description can say in one line what that difference should be (`Rendered diff: none`, `Rendered diff: versions`, or the objects that differ, such as `Rendered diff: Deployment web`), and the run then fails when it is another one. Without the line nothing is checked, except in a pull request from a bot or a `renovate/` branch, which is held to `versions`. It also scans the Git history for secrets and validates the rendered manifests against the schemas of Kubernetes and of the CRDs. The README of homeserver-argocd describes all of it.
-
-The checker changes for this repo only when the commit in the `uses:` line of that workflow changes. Renovate leaves it alone. To move it, put a newer commit of homeserver-argocd's `main` there and copy `AGENTS.md` from homeserver-argocd, in one pull request. The check fails when the two don't belong together.
+Follow the [local verification steps](https://github.com/Tilusch/homeserver-argocd#local-verification) from this repository's root. They use the checker pinned in `.github/workflows/helm-template.yaml`. When updating the workflow pin, copy `AGENTS.md` from the same commit.
 
 The check doesn't read the `Dockerfile`, the nginx config or the site's code, so their comments stay.
