@@ -19,6 +19,11 @@
       "automerge": true
     },
     {
+      "description": "Review updates to actions that can publish images or change the repository",
+      "matchDepNames": ["docker/login-action", "actions/download-artifact", "actions/checkout", "peter-evans/create-pull-request"],
+      "automerge": false
+    },
+    {
       "description": "Approve checker updates from main after reviewing the matching AGENTS.md",
       "matchDepNames": ["Tilusch/homeserver-argocd"],
       "dependencyDashboardApproval": true,
