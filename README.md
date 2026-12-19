@@ -8,7 +8,7 @@ nginx/                 # nginx config: caching, gzip, security headers, /healthz
 Dockerfile             # nginx-unprivileged + site/ (without build/, LICENSES/, README.md)
 chart/                 # Deployment, Service, Ingress (Let's Encrypt), http -> https redirect
 .github/workflows/
-  build.yaml           # builds and pushes the image, then sets chart/values.yaml image.tag
+  build.yaml           # tests the image, publishes on main and proposes an image-tag PR
   helm-template.yaml   # lints and renders the chart and checks the rules on every PR
 renovate.json          # nginx base image + GitHub Actions updates
 ```
@@ -26,7 +26,7 @@ What the cluster needs:
 
 No Secret has to be created. cert-manager creates the TLS Secret `website-tls` itself.
 
-1. The `website` Application in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd) (`apps/website.yaml`) installs `chart/` into the `website` namespace. Push, and Argo CD does the rest.
+1. The `website` Application in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd) (`apps/website.yaml`) installs `chart/` from `main` into the `website` namespace. Confirm that the image tag committed there is available on GHCR.
 2. Wait for the pod and the certificate:
    ```bash
    kubectl -n website get pods,ingress,certificate
@@ -41,7 +41,7 @@ Everything is set in `chart/values.yaml`. Each value has a row here that says wh
 | `chart/values.yaml` | Why it is set |
 |---|---|
 | `image.repository` | The site's image on GitHub Container Registry. The build workflow pushes it there. |
-| `image.tag` | Image version. The build workflow sets it on every change to `site/`, `nginx/` or the `Dockerfile`. Don't edit it by hand. |
+| `image.tag` | Selects the tested image to serve. Review the build workflow's tag pull request before rolling out that image. |
 | `image.pullPolicy` | ? Pulls the image only when the node doesn't have it yet. |
 | `host` | Host name of the Ingress and the certificate. |
 | `clusterIssuer` | The cert-manager ClusterIssuer that signs the certificate. |
@@ -58,20 +58,25 @@ The templates hold three more decisions:
 
 ## How a change goes live
 
-1. Edit something in `site/`, `nginx/` or the `Dockerfile`, then open a pull request. The build runs when it merges into `main`.
-2. build builds `ghcr.io/tilusch/homeserver-cv:sha-<commit>`, pushes it, and commits the new tag into `chart/values.yaml`.
-3. Argo CD sees the new tag and rolls out the new pod. The old one keeps serving until the new one is ready, so there's no downtime.
+For automatic tag proposals, check **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. The workflow uses the repository token to propose the change. It has no approval or merge step.
 
-The same build runs when `.dockerignore` or the build workflow itself changes. A pull request only builds the image and pushes nothing. The workflow needs two permissions: `contents: write` to commit the new image tag, and `packages: write` to push to ghcr.io.
+1. Open a PR. The build starts nginx with a read-only root, checks `/healthz` and compares the served homepage with `site/index.html`. This job has read-only access and publishes nothing.
+2. Merging changes to `site/`, `nginx/`, `Dockerfile`, `.dockerignore` or `build.yaml` into `main` starts a new build. The publish job gets `packages: write` and pushes that tested image to `ghcr.io/tilusch/homeserver-cv:sha-<commit>`.
+3. A separate job gets `contents: write` and `pull-requests: write`. It opens or updates a single PR from `bot/website-image` for `chart/values.yaml`. If GitHub requests it, select [Approve workflows to run](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs). Check the build, the `template` job and the image tag against the source commit. Only `/spec/template/spec/containers/0/image` should change.
+4. Merge the tag PR to roll out that image. A values-only change does not trigger another publication. Wait for `kubectl -n website rollout status deployment/website` and check the changed page at https://tilheini.ch.
+
+If repository policy blocks bot-created PRs, use the published tag from the successful main build and propose that one-line change in a regular PR. The declaration for a tag-only update is `Rendered diff: versions`.
 
 `.dockerignore` lets only the site, the nginx config and the Dockerfile into the image. `site/build`, `site/LICENSES` and `site/README.md` are left out because they are not served, see `site/README.md`.
 
 ## Rules
 
-Read [AGENTS.md](AGENTS.md) before editing. Include one `Rendered diff:` line in the pull request description. Use `none`, `versions` or the exact list of changed objects, for example `Rendered diff: Deployment website`. Bot and `renovate/` pull requests default to `versions` and can only declare `none` or `versions`.
+Read [AGENTS.md](AGENTS.md) before editing. Include one `Rendered diff:` line in the pull request description. Use `none`, `versions` or the exact objects and changed JSON pointers, for example `Rendered diff: Deployment website /spec/replicas`. List each object once. Use a bare name only for creation or removal. Bots and `renovate/` branches default to `versions` and can only declare `none` or `versions`.
 
 CI reports changed field paths. A missing comparison or a mismatch fails the check. See the [shared rules](https://github.com/Tilusch/homeserver-argocd#rules) for version checks, schema validation and secret scanning.
 
-Follow the [local verification steps](https://github.com/Tilusch/homeserver-argocd#local-verification) from this repository's root. Renovate tracks the checker and report workflow in `.github/workflows/helm-template.yaml`. Review the proposed commit on the Renovate dashboard after it lands on Argo CD's main branch. Keep both pins and `AGENTS.md` on that same commit. Only the report job can write a PR comment.
+Follow the [local verification steps](https://github.com/Tilusch/homeserver-argocd#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. Set `EXPECTED_DIFF` to the intended change if it differs from `none`.
+
+Renovate tracks both pins in `.github/workflows/helm-template.yaml`. Review the proposed commit after it lands on Argo CD's main branch. Keep both pins and `AGENTS.md` on that same commit. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
 
 The check doesn't read the `Dockerfile`, the nginx config or the site's code, so their comments stay.
