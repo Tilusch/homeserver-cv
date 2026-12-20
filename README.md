@@ -8,7 +8,7 @@ nginx/                 # nginx config: caching, gzip, security headers, /healthz
 Dockerfile             # nginx-unprivileged + site/ (without build/, LICENSES/, README.md)
 chart/                 # Deployment, Service, Ingress (Let's Encrypt), http -> https redirect
 .github/workflows/
-  build.yaml           # tests the image, publishes on main and proposes an image-tag PR
+  build.yaml           # tests the image, publishes on main and updates the image tag
   helm-template.yaml   # lints and renders the chart and checks the rules on every PR
 renovate.json          # nginx base image + GitHub Actions updates
 ```
@@ -41,7 +41,7 @@ Everything is set in `chart/values.yaml`. Each value has a row here that says wh
 | `chart/values.yaml` | Why it is set |
 |---|---|
 | `image.repository` | The site's image on GitHub Container Registry. The build workflow pushes it there. |
-| `image.tag` | Selects the tested image to serve. Review the build workflow's tag pull request before rolling out that image. |
+| `image.tag` | Pins the image that passed the website checks. The workflow updates just this tag after publishing it. |
 | `image.pullPolicy` | ? Pulls the image only when the node doesn't have it yet. |
 | `host` | Host name of the Ingress and the certificate. |
 | `clusterIssuer` | The cert-manager ClusterIssuer that signs the certificate. |
@@ -58,14 +58,14 @@ The templates hold three more decisions:
 
 ## How a change goes live
 
-For automatic tag proposals, check **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. The workflow uses the repository token to propose the change. It has no approval or merge step.
+One reviewed merge releases the site. The repository must allow the build workflow's `GITHUB_TOKEN` to push a commit to `main`. No permission to create pull requests is needed.
 
-1. Open a PR. The build starts nginx with a read-only root, checks `/healthz` and compares the served homepage with `site/index.html`. This job has read-only access and publishes nothing.
-2. Merging changes to `site/`, `nginx/`, `Dockerfile`, `.dockerignore` or `build.yaml` into `main` starts a new build. The publish job gets `packages: write` and pushes that tested image to `ghcr.io/tilusch/homeserver-cv:sha-<commit>`.
-3. A separate job gets `contents: write` and `pull-requests: write`. It opens or updates a single PR from `bot/website-image` for `chart/values.yaml`. If GitHub requests it, select [Approve workflows to run](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs). Check the build, the `template` job and the image tag against the source commit. Only `/spec/template/spec/containers/0/image` should change.
-4. Merge the tag PR to roll out that image. A values-only change does not trigger another publication. Wait for `kubectl -n website rollout status deployment/website` and check the changed page at https://tilheini.ch.
+1. Open a PR. The build starts nginx with a read-only root, checks `/healthz` and compares the served homepage with `site/index.html`. PR builds have read-only access.
+2. Merging changes to `site/`, `nginx/`, `Dockerfile`, `.dockerignore` or `build.yaml` into `main` starts a new build. Only the publish job gets `packages: write`. It pushes that tested image to `ghcr.io/tilusch/homeserver-cv:sha-<commit>`.
+3. Only the final job gets `contents: write`. It starts at the exact commit that built the image, verifies the repository and requires a one-line edit of `image.tag` in `chart/values.yaml`. An identical tag is a no-op. A normal fast-forward push protects newer commits. A tag-only commit cannot start another build.
+4. Argo CD picks up the new tag. Check `kubectl -n website rollout status deployment/website` and the changed page at https://tilheini.ch.
 
-If repository policy blocks bot-created PRs, use the published tag from the successful main build and propose that one-line change in a regular PR. The declaration for a tag-only update is `Rendered diff: versions`.
+If `main` advanced during publication, check the latest build. If needed, run **Actions → build → Run workflow** on the current `main`. If a branch rule blocks the bot, propose the published tag in a regular PR. Keep the protection in place.
 
 `.dockerignore` lets only the site, the nginx config and the Dockerfile into the image. `site/build`, `site/LICENSES` and `site/README.md` are left out because they are not served, see `site/README.md`.
 

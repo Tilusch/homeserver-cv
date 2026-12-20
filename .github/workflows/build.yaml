@@ -82,30 +82,26 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: docker push "$IMAGE:${{ needs.build.outputs.tag }}"
 
-  propose:
+  update-tag:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [build, publish]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-      - name: Update the image tag
+          ref: ${{ github.sha }}
+      - name: Advance only the tested image tag on main
         env:
           TAG: ${{ needs.build.outputs.tag }}
-        run: yq -i '.image.tag = strenv(TAG)' chart/values.yaml
-      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
-        with:
-          base: main
-          branch: bot/website-image
-          add-paths: chart/values.yaml
-          commit-message: Update website image to ${{ needs.build.outputs.tag }}
-          title: Update website image to ${{ needs.build.outputs.tag }}
-          body: |
-            Rendered diff: versions
-
-            The image built from ${{ github.sha }} served the health probe and the checked-in homepage.
-            Approve the workflow runs if GitHub asks. Check that only the website image changes before merging.
+        shell: bash
+        run: |
+          file=chart/values.yaml
+          yq -e '.image.repository == strenv(IMAGE)' "$file" > /dev/null
+          yq -i '.image.tag = strenv(TAG)' "$file"
+          if git diff --quiet -- "$file"; then exit 0; fi
+          test "$(git diff --numstat -- "$file")" = "$(printf '1\t1\t%s' "$file")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update website image to $TAG" -- "$file"
+          git push origin HEAD:refs/heads/main
