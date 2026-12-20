@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image", "host", "clusterIssuer", "replicas"],
+  "properties": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "pullPolicy"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"type": "string", "minLength": 1},
+        "pullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
+      }
+    },
+    "host": {"type": "string", "minLength": 1},
+    "clusterIssuer": {"type": "string", "minLength": 1},
+    "replicas": {"type": "integer", "minimum": 0},
+    "resources": {"type": "object"}
+  }
+}
