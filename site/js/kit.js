@@ -14,11 +14,6 @@ export const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
-export const easeOutBack = (t) => {
-  const c = 1.70158;
-  const u = clamp(t) - 1;
-  return 1 + (c + 1) * u * u * u + c * u * u;
-};
 
 // Colours. The sheet is Kubernetes blue; the model is paper white.
 export const PAL = {
@@ -32,7 +27,7 @@ export const PAL = {
 };
 
 // Uniforms shared by every build material.
-export const shared = {
+const shared = {
   uGhostDark: { value: new THREE.Color(PAL.ghostDark) },
   uGhostLit: { value: new THREE.Color(PAL.ghostLit) },
   uSignal: { value: new THREE.Color(PAL.signal) },

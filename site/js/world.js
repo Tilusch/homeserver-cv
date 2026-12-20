@@ -1125,8 +1125,7 @@ export function createWorld({ canvas, calloutLayer, onPod = () => {}, lowPower =
         render();
       } else start();
     },
-    start, stop,
-    dispose() { stop(); renderer.dispose(); },
+    start,
   };
   function start() {
     if (running || frozen) return;

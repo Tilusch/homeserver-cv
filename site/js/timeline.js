@@ -8,18 +8,17 @@
 // short: the name in the title block. logos: the tool logos (icons/tools/NAME.svg)
 // drawn on the sheet in front of the area's plate.
 export const AREAS = [
-  { id: 'cloud', name: 'Cloud and infrastructure as code', short: 'Cloud & IaC', logos: ['terraform', 'ansible', 'aws', 'azure'] },
-  { id: 'kubernetes', name: 'Kubernetes platform', short: 'Kubernetes', logos: ['kubernetes', 'helm', 'docker'] },
-  { id: 'cicd', name: 'CI/CD', short: 'CI/CD', logos: ['gitlab', 'renovate', 'harbor'] },
-  { id: 'gitops', name: 'GitOps', short: 'GitOps', logos: ['argo', 'gitlab', 'helm'] },
-  { id: 'networking', name: 'Networking', short: 'Networking', logos: ['cilium', 'istio'] },
-  { id: 'security', name: 'Security', short: 'Security', logos: ['eso', 'cert-manager', 'dex'] },
-  { id: 'resilience', name: 'Resilience', short: 'Resilience', logos: ['velero', 'argo'] },
-  { id: 'observability', name: 'Observability', short: 'Observability', logos: ['prometheus', 'grafana', 'kiali', 'logging-operator'] },
+  { short: 'Cloud & IaC', logos: ['terraform', 'ansible', 'aws', 'azure'] },
+  { short: 'Kubernetes', logos: ['kubernetes', 'helm', 'docker'] },
+  { short: 'CI/CD', logos: ['gitlab', 'renovate', 'harbor'] },
+  { short: 'GitOps', logos: ['argo', 'gitlab', 'helm'] },
+  { short: 'Networking', logos: ['cilium', 'istio'] },
+  { short: 'Security', logos: ['eso', 'cert-manager', 'dex'] },
+  { short: 'Resilience', logos: ['velero', 'argo'] },
+  { short: 'Observability', logos: ['prometheus', 'grafana', 'kiali', 'logging-operator'] },
 ];
 
 export const N = AREAS.length;
-export const T_HERO = 0;
 export const T_SYNCED = N + 1;
 export const T_CONTACT = N + 2;
 
