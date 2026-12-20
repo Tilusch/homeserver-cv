@@ -69,6 +69,10 @@ If `main` advanced during publication, check the latest build. If needed, run **
 
 `.dockerignore` lets only the site, the nginx config and the Dockerfile into the image. `site/build`, `site/LICENSES` and `site/README.md` are left out because they are not served, see `site/README.md`.
 
+## Renovate lookup
+
+The [shared lookup](https://github.com/Tilusch/homeserver-argocd#renovate-lookup) checks this repository's dependencies on relevant PRs and daily at 01:37 UTC. It uses read-only access and opens no PRs. To retry, use **Actions → Renovate lookup → Run workflow**. Review the workflow pin in `.github/workflows/renovate-lookup.yaml` when approving shared CI updates.
+
 ## Rules
 
 Read [AGENTS.md](AGENTS.md) before editing. Agent PRs must state the expected rendered diff. Human PRs may omit the `Rendered diff:` line. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment website`. Append JSON pointers only to check the exact fields on an object.
