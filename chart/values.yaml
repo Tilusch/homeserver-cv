@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/tilusch/homeserver-cv
-  tag: sha-d5c2248
+  tag: sha-6323e99
   pullPolicy: IfNotPresent
 host: tilheini.ch
 clusterIssuer: letsencrypt-prod
