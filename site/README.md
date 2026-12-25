@@ -74,7 +74,7 @@ Suggested caching: long cache for `fonts/` and `icons/`; short or no cache for `
 - Phones: nothing may be wider than the screen, or the browser opens the page zoomed in.
   After a change, check widths from 320 to 430 px and also short heights (600 to 800 px) with
   device emulation (Playwright or the browser's developer tools). This list has to be empty:
-  `[...document.querySelectorAll('h1,h2,h3,p,a,button')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1)`.
+  `[...document.querySelectorAll('h1,h2,h3,p,a,button')].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1)`.
   Comparing `scrollWidth` with `innerWidth` cannot fail, because the page clips what sticks out.
   Rules that size things by window height must not apply to portrait windows.
 

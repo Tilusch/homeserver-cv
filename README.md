@@ -60,7 +60,7 @@ The templates hold three more decisions:
 
 One reviewed merge releases the site. The repository must allow the build workflow's `GITHUB_TOKEN` to push a commit to `main`. No permission to create pull requests is needed.
 
-1. Open a PR. The build starts nginx with a read-only root, checks `/healthz`, compares the served homepage with `site/index.html` and opens the page in headless Chrome. The build fails if the 3D model does not start or a file is missing. PR builds have read-only access.
+1. Open a PR. The build starts nginx with a read-only root, checks `/healthz`, compares the served homepage with `site/index.html` and opens the page in headless Chrome. The build fails if the 3D model does not start, a file is missing or a script reports an error. PR builds have read-only access.
 2. Merging changes to `site/`, `nginx/`, `Dockerfile`, `.dockerignore` or `build.yaml` into `main` starts a new build. Only the publish job gets `packages: write`. It pushes that tested image to `ghcr.io/tilusch/homeserver-cv:sha-<commit>`.
 3. Only the final job gets `contents: write`. It starts at the exact commit that built the image, verifies the repository and requires a one-line edit of `image.tag` in `chart/values.yaml`. An identical tag is a no-op. A normal fast-forward push protects newer commits. A tag-only commit cannot start another build.
 4. Argo CD picks up the new tag. Check `kubectl -n website rollout status deployment/website` and the changed page at https://tilheini.ch.
