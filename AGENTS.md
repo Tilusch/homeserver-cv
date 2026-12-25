@@ -2,8 +2,10 @@
 
 ## Before editing
 
+- Create a fresh branch from `main` using GitVersion naming conventions (e.g. `feature/<name>` or `hotfix/<name>`).
 - State what should work, how to check it and which rendered resources may change. Include a failure case for a bug fix.
 - Verify the container returns `ok` at `/healthz` and serves `site/index.html` at `/`. Preserve the read-only filesystem and non-root runtime.
+- For a change under `site/`, open the page at 1280x800 and 390x844, look at the screenshots and describe in the PR what you saw.
 - Prefer native features and maintained tools. Use configuration where possible. Add custom code only for a real gap, explain it in the PR and test the behavior.
 
 ## Chart and access rules
@@ -17,7 +19,7 @@
 
 ## Verification and delivery
 
-- Create a fresh branch from `main` using GitVersion naming conventions (e.g. `feature/<name>` or `hotfix/<name>`). Follow the [local verification steps](https://github.com/Tilusch/homeserver-ci#local-verification) to fetch and review the `homeserver-ci` commit pinned in `.github/workflows/helm-template.yaml` and set `checker` to its checkout.
+- Follow the [local verification steps](https://github.com/Tilusch/homeserver-ci#local-verification) to fetch and review the `homeserver-ci` commit pinned in `.github/workflows/helm-template.yaml` and set `checker` to its checkout. Set it again in every new shell.
 - Review the workflow commands, tests and mise configuration before trusting them. Run these commands from the repo root.
 
 ```bash
