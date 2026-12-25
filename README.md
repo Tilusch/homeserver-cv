@@ -60,7 +60,7 @@ The templates hold three more decisions:
 
 One reviewed merge releases the site. The repository must allow the build workflow's `GITHUB_TOKEN` to push a commit to `main`. No permission to create pull requests is needed.
 
-1. Open a PR. The build starts nginx with a read-only root, checks `/healthz` and compares the served homepage with `site/index.html`. PR builds have read-only access.
+1. Open a PR. The build starts nginx with a read-only root, checks `/healthz`, compares the served homepage with `site/index.html` and opens the page in headless Chrome. The build fails if the 3D model does not start or a file is missing. PR builds have read-only access.
 2. Merging changes to `site/`, `nginx/`, `Dockerfile`, `.dockerignore` or `build.yaml` into `main` starts a new build. Only the publish job gets `packages: write`. It pushes that tested image to `ghcr.io/tilusch/homeserver-cv:sha-<commit>`.
 3. Only the final job gets `contents: write`. It starts at the exact commit that built the image, verifies the repository and requires a one-line edit of `image.tag` in `chart/values.yaml`. An identical tag is a no-op. A normal fast-forward push protects newer commits. A tag-only commit cannot start another build.
 4. Argo CD picks up the new tag. Check `kubectl -n website rollout status deployment/website` and the changed page at https://tilheini.ch.
@@ -77,14 +77,8 @@ The [shared lookup](https://github.com/Tilusch/homeserver-ci#renovate-lookup) ch
 
 Read [AGENTS.md](AGENTS.md) before editing. Human PRs and `feature/*` PRs opened through a user account may omit the `Rendered diff` line. Other agent PRs must include it. To assert an expectation use `none`, `versions` or the changed objects, for example `Rendered diff: Deployment website`. Append JSON pointers only to check the exact fields on an object.
 
-CI shows old and new values in the PR comment and job summary. Secret contents are hidden. A failed comparison or an incorrect expectation fails the check. Bots and `renovate/` branches default to `versions` and may only declare `none` or `versions`. See the [shared rules](https://github.com/Tilusch/homeserver-ci#rules) for the allowed changes, schema checks and secret scan.
+Helm validates the image settings and Ingress inputs. The shared check verifies the public hostname and production issuer. The separate `build` job runs the container, compares `/healthz` and `/` with their expected content and opens the page in Chrome.
 
-When Renovate changes more than versions, review the rendered diff for the current commit before merging manually. Keep `template` required and `renovate-automerge` optional. The latter fails on broader changes or missing eligibility. With `platformAutomerge: false`, Renovate waits for all checks to pass. CI always runs the technical checks and validates any supplied declaration.
-
-Helm validates the image settings and Ingress inputs. The shared check verifies the public hostname and production issuer. The separate `build` job runs the container and compares `/healthz` and `/` with their expected content.
-
-Follow the [local verification steps](https://github.com/Tilusch/homeserver-ci#local-verification) to review the pinned checker and set `checker` to its checkout. From this repository's root run `mise -C "$checker/rules" run --locked verify`. To check an expectation locally, prefix the command with `EXPECTED_DIFF=none`, `EXPECTED_DIFF=versions` or the expected object list.
-
-Renovate tracks the checker and report workflow in `.github/workflows/helm-template.yaml` and the lookup workflow in `.github/workflows/renovate-lookup.yaml`. Review the commit on the [homeserver-ci main branch](https://github.com/Tilusch/homeserver-ci/tree/main) before approving the update in the Dependency Dashboard. Use the same commit for all three pins. Keep repository-specific instructions in `AGENTS.md`. In this workflow only the report job has permission to write a PR comment. After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+The [shared README](https://github.com/Tilusch/homeserver-ci#readme) describes the checks, the report, manual review of Renovate PRs, [local verification](https://github.com/Tilusch/homeserver-ci#local-verification) and [updating the pinned checker](https://github.com/Tilusch/homeserver-ci#maintaining-the-shared-checks). After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
 
 The check doesn't read the `Dockerfile`, the nginx config or the site's code, so their comments stay.
