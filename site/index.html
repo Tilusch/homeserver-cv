@@ -263,7 +263,7 @@
     <header class="paper-head">
       <p class="eyebrow">Not only on paper</p>
       <h2 id="cluster-h">My own cluster</h2>
-      <p class="paper-lead">I run my own k3s server the way I run platforms at work: everything is declared in Git, and Argo CD keeps the cluster in line with it. This website is served from it, and the repositories are public.</p>
+      <p class="paper-lead">I run my own k3s server the way I run platforms at work: everything is declared in Git, and Argo CD keeps the cluster in line with it. This website is served from it. It is also my lab: the goal is to have AI write every code change, and to find out what it takes to trust those changes.</p>
     </header>
 
     <ul class="stack" aria-label="What runs on the cluster">
@@ -313,24 +313,14 @@
 
     <ul class="repos">
       <li>
-        <div class="logos" aria-hidden="true"><img src="icons/tools/argo.svg" width="36" height="36" alt=""></div>
-        <h3><a href="https://github.com/Tilusch/homeserver-argocd" rel="noopener">homeserver-argocd <span aria-hidden="true">↗</span></a></h3>
-        <p>The GitOps root. Argo CD manages itself and every other app with the app-of-apps pattern, synced automatically with prune and self-heal.</p>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/argo.svg" width="36" height="36" alt=""><img src="icons/tools/cert-manager.svg" width="36" height="36" alt=""><img src="icons/tools/dex.svg" width="36" height="36" alt=""><img src="icons/tools/prometheus.svg" width="36" height="36" alt=""><img src="icons/tools/grafana.svg" width="36" height="36" alt=""></div>
+        <h3>homeserver</h3>
+        <p>The platform in one private repository. Argo CD manages itself and every other app with the app-of-apps pattern. cert-manager gets the TLS certificates from Let's Encrypt, Dex signs users in to Argo CD and Grafana with GitHub, and Prometheus collects the metrics.</p>
       </li>
       <li>
-        <div class="logos" aria-hidden="true"><img src="icons/tools/prometheus.svg" width="36" height="36" alt=""><img src="icons/tools/grafana.svg" width="36" height="36" alt=""></div>
-        <h3><a href="https://github.com/Tilusch/homeserver-monitoring" rel="noopener">homeserver-monitoring <span aria-hidden="true">↗</span></a></h3>
-        <p>Prometheus collects the metrics and Grafana shows them, with dashboards for the node and for Kubernetes.</p>
-      </li>
-      <li>
-        <div class="logos" aria-hidden="true"><img src="icons/tools/cert-manager.svg" width="36" height="36" alt=""><img src="icons/tools/traefik.svg" width="36" height="36" alt=""></div>
-        <h3><a href="https://github.com/Tilusch/homeserver-cert-manager" rel="noopener">homeserver-cert-manager <span aria-hidden="true">↗</span></a></h3>
-        <p>cert-manager with Let's Encrypt issuers, so each ingress gets its TLS certificate through Traefik.</p>
-      </li>
-      <li>
-        <div class="logos" aria-hidden="true"><img src="icons/tools/dex.svg" width="36" height="36" alt=""><img src="icons/tools/github.svg" width="36" height="36" alt=""></div>
-        <h3><a href="https://github.com/Tilusch/homeserver-dex" rel="noopener">homeserver-dex <span aria-hidden="true">↗</span></a></h3>
-        <p>Dex as the central login. Argo CD and Grafana sign in through it with GitHub.</p>
+        <div class="logos" aria-hidden="true"><img src="icons/tools/githubactions.svg" width="36" height="36" alt=""><img src="icons/tools/renovate.svg" width="36" height="36" alt=""></div>
+        <h3><a href="https://github.com/Tilusch/homeserver-ci" rel="noopener">homeserver-ci <span aria-hidden="true">↗</span></a></h3>
+        <p>The shared checks for every pull request. They render the manifests before and after a change, compare the objects, validate them against their schemas and scan the history for secrets.</p>
       </li>
       <li>
         <div class="logos" aria-hidden="true"><img src="icons/tools/nginx.svg" width="36" height="36" alt=""><img src="icons/tools/githubactions.svg" width="36" height="36" alt=""></div>

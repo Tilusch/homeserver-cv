@@ -5,7 +5,7 @@ no build step, no external requests, no cookies.
 
 The page is the blueprint of a Kubernetes platform. Scrolling flies around a 3D paper model
 that builds itself in eight areas of work (the "sync"), followed by the home cluster with its
-public repositories and live apps, experience, certifications and contact. All text lives in
+repositories and live apps, experience, certifications and contact. All text lives in
 `index.html`; the model is decoration on top.
 
 ## Run it locally
@@ -55,6 +55,7 @@ Suggested caching: long cache for `fonts/` and `icons/`; short or no cache for `
   copy other whole sentences from the letter.
 - Links to the live apps and the repositories: `section#cluster` in `index.html`. A live
   app without a page to open (the game servers) is a `div.live-card.live-card-plain`.
+  A private repository (`homeserver`) has no link, because visitors would get a 404.
 - An area's order or name: keep `data-key` / `data-area` (1 to 8) in step with `AREAS`
   in `js/timeline.js` and the matching block in `js/world.js`. The number of areas is
   `AREAS.length`; the model lays out that many plates around the hub. The synced and contact
