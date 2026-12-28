@@ -1,6 +1,6 @@
 # homeserver-cv
 
-`https://tilheini.ch`, the personal site, running on the k3s homeserver. The site is static: plain HTML, CSS and JavaScript, see `site/README.md`. It's served by nginx in a container and deployed by the `website` Application in homeserver-argocd.
+`https://tilheini.ch`, the personal site, running on the k3s homeserver. The site is static: plain HTML, CSS and JavaScript, see `site/README.md`. It's served by nginx in a container and deployed by the `website` Application in [homeserver](https://github.com/Tilusch/homeserver), a private repository.
 
 ```
 site/                  # the site itself (edit content here)
@@ -20,13 +20,13 @@ The chart is custom because there is no upstream chart to wrap: the site ships a
 What the cluster needs:
 
 - Traefik as the ingress controller, with its `Middleware` CRD (`traefik.io/v1alpha1`). k3s ships both.
-- cert-manager with the `letsencrypt-prod` ClusterIssuer, from [homeserver-cert-manager](https://github.com/Tilusch/homeserver-cert-manager).
+- cert-manager with the `letsencrypt-prod` ClusterIssuer, from `cert-manager/` in [homeserver](https://github.com/Tilusch/homeserver).
 - DNS: `tilheini.ch` points at the server, and ports 80 and 443 are reachable from the internet.
 - The image `ghcr.io/tilusch/homeserver-cv` stays public. The chart sets no pull secret.
 
 No Secret has to be created. cert-manager creates the TLS Secret `website-tls` itself.
 
-1. The `website` Application in [homeserver-argocd](https://github.com/Tilusch/homeserver-argocd) (`apps/website.yaml`) installs `chart/` from `main` into the `website` namespace. Confirm that the image tag committed there is available on GHCR.
+1. The `website` Application in [homeserver](https://github.com/Tilusch/homeserver) (`apps/website.yaml`) installs `chart/` from `main` into the `website` namespace. Confirm that the image tag committed there is available on GHCR.
 2. Wait for the pod and the certificate:
    ```bash
    kubectl -n website get pods,ingress,certificate
@@ -79,6 +79,6 @@ Read [AGENTS.md](AGENTS.md) before editing. Human PRs and `feature/*` PRs opened
 
 Helm validates the image settings and Ingress inputs. The shared check verifies the public hostname and production issuer. The separate `build` job runs the container, compares `/healthz` and `/` with their expected content and opens the page in Chrome.
 
-The [shared README](https://github.com/Tilusch/homeserver-ci#readme) describes the checks, the report, manual review of Renovate PRs, [local verification](https://github.com/Tilusch/homeserver-ci#local-verification) and [updating the pinned checker](https://github.com/Tilusch/homeserver-ci#maintaining-the-shared-checks). After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver-argocd#check).
+The [shared README](https://github.com/Tilusch/homeserver-ci#readme) describes the checks, the report, manual review of Renovate PRs, [local verification](https://github.com/Tilusch/homeserver-ci#local-verification) and [updating the pinned checker](https://github.com/Tilusch/homeserver-ci#maintaining-the-shared-checks). After sync, confirm the running revision and [check the affected service](https://github.com/Tilusch/homeserver#check).
 
 The check doesn't read the `Dockerfile`, the nginx config or the site's code, so their comments stay.
