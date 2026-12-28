@@ -6,7 +6,7 @@
 site/                  # the site itself (edit content here)
 nginx/                 # nginx config: caching, gzip, security headers, /healthz
 Dockerfile             # nginx-unprivileged + site/ (without build/, LICENSES/, README.md)
-chart/                 # Deployment, Service, Ingress (Let's Encrypt), http -> https redirect
+chart/                 # Deployment, Service, Ingress (Let's Encrypt), http -> https redirect, NetworkPolicy
 .github/workflows/
   build.yaml           # tests the image, publishes on main and updates the image tag
   helm-template.yaml   # lints and renders the chart and checks the rules on every PR
@@ -50,10 +50,11 @@ Everything is set in `chart/values.yaml`. Each value has a row here that says wh
 
 A `?` marks an unknown reason. Missing explanations are reminders. A memory limit always needs a reason on its own row.
 
-The templates hold three more decisions:
+The templates hold four more decisions:
 
 - The container's root filesystem is read-only. An `emptyDir` at `/tmp` holds nginx's pid file and temp files.
 - The `redirect-https` Middleware sends plain `http://` visitors to `https://`. Requests that already use https pass through unchanged.
+- The NetworkPolicy denies all traffic in the namespace except from Traefik, to nginx and to the temporary pod with which cert-manager renews the certificate. nginx can't open connections itself.
 - The Ingress uses that Middleware through its `router.middlewares` annotation. The format is `<namespace>-<name>@kubernetescrd`.
 
 ## How a change goes live
